@@ -190,11 +190,7 @@
 
       addLoading('Parsing your entry…');
       try {
-        const resp = await fetch(webAppUrl, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'parseAndPreview', text }),
-          headers: { 'Content-Type': 'application/json' }
-        });
+        const resp = await fetch(`${webAppUrl}?action=parse&text=${encodeURIComponent(text)}`);
         const result = await resp.json();
         removeLoading();
         if (result.success && result.expense) {
@@ -290,11 +286,7 @@
       const btn = document.getElementById('confirmBtn');
       btn.disabled = true; btn.textContent = 'Logging…';
       try {
-        const resp = await fetch(webAppUrl, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'addExpense', expense: pendingExpense }),
-          headers: { 'Content-Type': 'application/json' }
-        });
+        const resp = await fetch(`${webAppUrl}?action=addExpense&expense=${encodeURIComponent(JSON.stringify(pendingExpense))}`);
         const result = await resp.json();
         document.getElementById('previewMsg')?.remove();
         if (result.success) {
